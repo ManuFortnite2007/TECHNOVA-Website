@@ -1,0 +1,32 @@
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Dart / Flutter: artefactos locales y de compilación
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/local.properties
+
+# Android / Gradle caches y credenciales privadas
+**/.gradle/
+**/.kotlin/
+**/android/key.properties
+**/*.jks
+**/*.keystore
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# Logs / crash dumps
+*.log
+hs_err_pid*
+replay_pid*
