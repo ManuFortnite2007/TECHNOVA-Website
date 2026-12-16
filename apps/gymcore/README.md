@@ -19,7 +19,7 @@
 
 GymCore es un prototipo de aplicación Android desarrollado con Flutter y Dart. Su propósito es apoyar la administración diaria de un gimnasio mediante la configuración del establecimiento, el registro de socios, la creación de planes de membresía y la administración de usuarios con permisos diferenciados.
 
-El proyecto corresponde a una primera versión local. La base de datos se implementa con SQLite a través de `sqflite`; en el código inspeccionado no se encontró una API remota ni sincronización con la nube. Por ello, esta versión debe entenderse como un prototipo de operación en un dispositivo, no como un SaaS multi-sucursal.
+Esta versión utiliza una base de datos SQLite local mediante `sqflite`. En el código revisado no se identificó una API remota ni sincronización con la nube; por ello, debe entenderse como un prototipo de operación local y no como un SaaS multi-sucursal terminado.
 
 ## ✅ Módulos implementados en el código
 
@@ -37,16 +37,16 @@ El proyecto corresponde a una primera versión local. La base de datos se implem
 
 - **OWNER:** propietario principal con acceso total protegido.
 - **ADMIN:** administración general.
-- **RECEPTIONIST:** socios, membresías y control de accesos.
-- **SELLER:** punto de venta, inventario y caja, según permisos configurados.
+- **RECEPTIONIST:** socios, membresías y control de accesos según los permisos configurados.
+- **SELLER:** operaciones de venta, inventario y caja según los permisos configurados.
 
-## 🚧 Módulos que aparecen como pendientes
+## 🚧 Módulos pendientes
 
 La navegación incluye entradas para Punto de venta, Inventario, Caja, Accesos y Reportes. En el código actual estas secciones muestran pantallas de estado vacío o marcadores de posición; no deben presentarse todavía como funciones terminadas.
 
-La configuración permite seleccionar métodos de pago, incluido Mercado Pago Point, pero la propia interfaz indica **“No conectado”** y señala que la integración real dependerá de una etapa posterior con GymCore Cloud. No hay procesamiento de pagos conectado en esta versión.
+La configuración permite seleccionar métodos de pago, incluido Mercado Pago Point, pero la propia interfaz indica **“No conectado”**. No hay procesamiento de pagos conectado en esta versión.
 
-## 🧱 Tecnologías y dependencias principales
+## 🧰 Tecnologías y dependencias
 
 | Tecnología | Uso |
 |:--|:--|
@@ -59,7 +59,164 @@ La configuración permite seleccionar métodos de pago, incluido Mercado Pago Po
 
 La versión de base de datos definida en el código es **4** y el archivo local se denomina `gymcore.db`.
 
-## 🗂️ Estructura
+## 🖥️ Requisitos previos
+
+Antes de ejecutar el proyecto, instala y configura:
+
+1. **Flutter SDK**, agregado a la variable de entorno `PATH`.
+2. **Android Studio**, con el complemento de Flutter y Dart.
+3. **Android SDK** y Android SDK Platform-Tools desde Android Studio → SDK Manager.
+4. Un **emulador Android** configurado o un teléfono Android con depuración USB habilitada.
+5. Un SDK de Dart compatible con la restricción declarada en `pubspec.yaml`: `^3.13.4`.
+6. Java 17 para la compilación Android; el proyecto declara compatibilidad de compilación con Java 17.
+
+Comprueba el entorno desde una terminal:
+
+```bash
+flutter --version
+flutter doctor -v
+```
+
+Si Flutter reporta licencias pendientes de Android, acepta las que correspondan:
+
+```bash
+flutter doctor --android-licenses
+```
+
+Vuelve a ejecutar `flutter doctor -v` y atiende cualquier requisito pendiente del entorno Android.
+
+## 📥 Obtener el proyecto
+
+Clona el repositorio:
+
+```bash
+git clone https://github.com/ManuFortnite2007/TECHNOVA-Website.git
+```
+
+Entra a la carpeta independiente de GymCore:
+
+```bash
+cd TECHNOVA-Website/apps/gymcore
+```
+
+> **Importante:** abre `apps/gymcore` como proyecto Flutter. No abras únicamente la carpeta `lib` ni ejecutes comandos Flutter desde la raíz del sitio web.
+
+## ▶️ Ejecutar desde Android Studio
+
+1. Inicia Android Studio.
+2. Selecciona **File → Open**.
+3. Busca la carpeta clonada `TECHNOVA-Website/apps/gymcore` y selecciónala.
+4. Espera a que Android Studio detecte Flutter y termine de sincronizar el proyecto.
+5. Abre `pubspec.yaml` y selecciona **Pub get** cuando Android Studio lo solicite, o ejecuta `flutter pub get) desde la terminal integrada.
+6. Inicia un emulador desde **Tools → Device Manager**, o conecta un dispositivo Android con depuración USB.
+7. Selecciona el dispositivo en la barra superior.
+8. Abre `lib/main.dart` y pulsa **Run ▶**.
+
+La primera ejecución puede tardar más porque Flutter descarga las dependencias y prepara la compilación de Android.
+
+## ⚙️ Ejecutar desde la terminal
+
+Todos estos comandos deben ejecutarse desde `TECHNOVA-Website/apps/gymcore`.
+
+### 1. Descargar dependencias
+
+```bash
+flutter pub get
+```
+
+### 2. Revisar el código
+
+```bash
+flutter analyze
+```
+
+### 3. Ejecutar las pruebas incluidas
+
+```bash
+flutter test
+```
+
+### 4. Ejecutar en un emulador o teléfono conectado
+
+Comprueba los dispositivos disponibles:
+
+```bash
+flutter devices
+```
+
+Inicia la aplicación:
+
+```bash
+flutter run
+```
+
+## 📦 Compilar la aplicación Android
+
+Los siguientes comandos también se ejecutan desde `apps/gymcore`.
+
+### APK de depuración (debug)
+
+Útil para pruebas y revisión del prototipo:
+
+```bash
+flutter build apk --debug
+```
+
+Archivo generado:
+
+```text
+build/app/outputs/flutter-apk/app-debug.apk
+```
+
+### APK de distribución (release)
+
+Genera una compilación optimizada para pruebas de distribución:
+
+```bash
+flutter build apk --release
+```
+
+Archivo generado:
+
+```text
+build/app/outputs/flutter-apk/app-release.apk
+```
+
+> Esta compilación release todavía utiliza la configuración de firma de depuración del proyecto. Antes de distribuirla públicamente debe configurarse una llave de firma propia y protegerla fuera del repositorio.
+
+### Android App Bundle (AAB)
+
+Para generar un paquete Android App Bundle:
+
+```bash
+flutter build appbundle --release
+```
+
+Archivo generado:
+
+```text
+build/app/outputs/bundle/release/app-release.aab
+```
+
+Los directorios `build/` son artefactos locales y están excluidos de Git. No es necesario subir el APK/AAB al repositorio para que otra persona pueda reconstruir el proyecto.
+
+## 🧪 Pruebas y validación
+
+La carpeta `test/` incluye pruebas de los permisos predeterminados de los roles OWNER, RECEPTIONIST y SELLER. Para ejecutarlas:
+
+```bash
+flutter test
+```
+
+La revisión estática se realiza con:
+
+```bash
+flutter analyze
+```
+
+La ejecución satisfactoria de estos comandos debe comprobarse en el equipo que tenga instalado el SDK de Flutter. La documentación del repositorio no sustituye esa validación local.
+
+## 🗂️ Estructura del proyecto
 
 ```text
 gymcore/
@@ -88,28 +245,6 @@ gymcore/
 ├── pubspec.yaml
 └── pubspec.lock
 ```
-
-## ⚙️ Requisitos y ejecución
-
-- Flutter instalado y agregado al `PATH`.
-- Android Studio con Android SDK y un emulador o dispositivo Android configurado.
-- La versión del SDK de Dart debe cumplir la restricción declarada en `pubspec.yaml` (`^3.13.4`).
-
-Desde la raíz de este proyecto (`apps/gymcore`):
-
-```bash
-flutter pub get
-flutter run
-```
-
-Para revisar el análisis estático y las pruebas: 
-
-```bash
-flutter analyze
-flutter test
-```
-
-El archivo `android/local.properties` se genera en el entorno local y no se versiona. Flutter/Android Studio lo crea o actualiza cuando se configura el SDK.
 
 ## 🔐 Alcance de seguridad y limitaciones
 
