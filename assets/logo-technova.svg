@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="t d">
+<title id="t">TECHNOVA</title><desc id="d">Logotipo de TECHNOVA en azul marino y turquesa.</desc>
+<defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#13c7c5"/><stop offset="1" stop-color="#087f9d"/></linearGradient><linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#071b34"/><stop offset=".56" stop-color="#071b34"/><stop offset=".57" stop-color="#13b8bd"/><stop offset="1" stop-color="#08a5bc"/></linearGradient></defs>
+<g transform="translate(10 12)"><path d="M8 28h166l-27 35H8z" fill="#071b34"/><path d="M62 62h58v127H78V98H8V63h54z" fill="#071b34"/><path d="M116 76h48l66 113h-49z" fill="url(#teal)"/><path d="M163 75h47l-78 114H82z" fill="#0c5671"/><path d="M0 145c68 18 141-22 214-107" fill="none" stroke="url(#teal)" stroke-width="15" stroke-linecap="round"/><path d="M222 0l10 25 25 10-25 10-10 25-10-25-25-10 25-10z" fill="#13c7c5"/></g>
+<text x="270" y="156" font-family="Arial,Helvetica,sans-serif" font-size="112" font-weight="800" letter-spacing="-4" fill="url(#word)">TECHNOVA</text>
+</svg>
