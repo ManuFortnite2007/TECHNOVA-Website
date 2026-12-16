@@ -1,3 +1,7 @@
+<!--
+  TECHNOVA | README principal del monorepo
+  Proyectos independientes en una sola rama main.
+-->
 <div align="center">
 
 <img src="docs/technova-banner.svg" alt="TECHNOVA — Software que ordena tu negocio" width="100%">
@@ -47,8 +51,6 @@ La página pública presenta la marca, explica sus servicios, muestra el product
 
 **Secciones disponibles:** inicio, soluciones, TECHNOVA POS, planes, nosotros, preguntas frecuentes y contacto.
 
-#### Arquitectura del sitio
-
 <div align="center">
   <img src="docs/architecture.svg" alt="Diagrama de arquitectura del sitio comercial TECHNOVA" width="100%">
 </div>
@@ -65,7 +67,7 @@ La página pública presenta la marca, explica sus servicios, muestra el product
 
 #### Ejecución local del sitio
 
-Desde la raíz del repositorio: 
+Desde la raíz del repositorio:
 
 ```bash
 python -m http.server 8000
@@ -77,7 +79,7 @@ Después abre `http://localhost:8000` en tu navegador. También puedes abrir `in
 
 GymCore es el primer prototipo móvil vinculado al ecosistema TECHNOVA. Está desarrollado con Flutter y Dart para Android, con almacenamiento local mediante SQLite.
 
-**Funciones encontradas en esta versión:**
+**Funciones presentes en esta versión:**
 
 - Configuración inicial del gimnasio y creación de la cuenta OWNER.
 - Inicio de sesión local y administración de usuarios.
@@ -85,16 +87,16 @@ GymCore es el primer prototipo móvil vinculado al ecosistema TECHNOVA. Está de
 - Panel principal, gestión de socios y planes/suscripciones de membresía.
 - Configuración del perfil del gimnasio, apariencia y preferencias de métodos de pago.
 
-**Módulos pendientes:** Punto de venta, inventario, caja, control de accesos y reportes aparecen en la navegación, pero todavía son pantallas de marcador de posición. La configuración de Mercado Pago Point no constituye una integración de cobro: la interfaz indica que está desconectado.
+**Módulos pendientes:** Punto de venta, inventario, caja, control de accesos y reportes aparecen en la navegación, pero todavía son pantallas de marcador de posición. Mercado Pago Point aparece como “No conectado”; no existe procesamiento de cobros integrado.
 
 > [!NOTE]
-> GymCore utiliza SQLite local y en el código revisado no se identificó un backend ni sincronización en la nube. Es un prototipo parcial de operación local, no un SaaS multi-sucursal terminado.
+> GymCore utiliza SQLite local y no se identificó un backend ni sincronización en la nube. Es un prototipo parcial de operación local, no un SaaS multi-sucursal terminado.
 
-📖 **[Abrir documentación técnica de GymCore](apps/gymcore/README.md)**
+📖 **[Documentación técnica y guía de ejecución de GymCore](apps/gymcore/README.md)**
 
 #### Ejecutar GymCore
 
-Requiere Flutter, Android SDK y Android Studio. Desde la carpeta del proyecto: 
+Requiere Flutter, Android Studio y Android SDK. Desde la carpeta del proyecto:
 
 ```bash
 cd apps/gymcore
@@ -102,28 +104,47 @@ flutter pub get
 flutter run
 ```
 
+Para generar el APK de depuración:
+
+```bash
+flutter build apk --debug
+```
+
+La guía de GymCore explica cómo abrirlo en Android Studio, ejecutar las pruebas y generar APK/AAB de distribución.
+
+## 🧰 Tecnologías
+
+| Componente | Tecnologías |
+|:--|:--|
+| Sitio web | HTML5, CSS3, JavaScript |
+| Aplicación móvil GymCore | Flutter, Dart |
+| Persistencia de GymCore | SQLite / sqflite |
+| Plataforma Android | Android SDK, Gradle, Kotlin (MainActivity) |
+| Documentación | Markdown, SVG |
+| Publicación web | GitHub Pages |
+
 ## 🗂️ Estructura del repositorio
 
 ```text
 TECHNOVA-Website/
 │
-├── index.html                 # Sitio comercial
-├── styles.css                 # Estilos del sitio
-├── script.js                  # Interacciones del sitio
-├── .nojekyll                  # GitHub Pages
-├── README.md                  # Documentación general del monorepo
-├── .gitignore                 # Exclusión de archivos generados y locales
+├── index.html
+├── styles.css
+├── script.js
+├── .nojekyll
+├── README.md
+├── .gitignore
 │
-├── assets/                    # Recursos gráficos del sitio
+├── assets/
 │   ├── logo-technova.svg
 │   └── favicon.svg
 │
-├── docs/                      # Diagramas y banner del repositorio
+├── docs/
 │   ├── technova-banner.svg
 │   └── architecture.svg
 │
 └── apps/
-    └── gymcore/               # Aplicación Flutter independiente
+    └── gymcore/
         ├── android/
         ├── lib/
         ├── test/
@@ -134,15 +155,17 @@ TECHNOVA-Website/
 
 ## 🌐 Publicación en GitHub Pages
 
-GitHub Pages publica **únicamente el sitio web estático de la raíz**; la carpeta `apps/gymcore/` se mantiene como código fuente móvil y no se incorpora al sitio publicado.
+GitHub Pages publica **únicamente el sitio web estático de la raíz**; la carpeta `apps/gymcore/` permanece como código fuente móvil independiente.
 
-Para configurarlo: **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**. La dirección prevista es:
+Configuración: **Settings → Pages → Deploy from a branch → `main` → `/ (root)`**.
+
+Dirección prevista:
 
 ```text
 https://manufortnite2007.github.io/TECHNOVA-Website/
 ```
 
-La URL estará disponible cuando Pages quede habilitado y complete el despliegue.
+La dirección estará disponible después de habilitar Pages y completar el despliegue.
 
 ## 🔐 Alcance, seguridad y estado
 
@@ -152,16 +175,16 @@ La URL estará disponible cuando Pages quede habilitado y complete el despliegue
 | GymCore | Autenticación local, roles, socios, membresías y configuración. | POS, inventario, caja, accesos, reportes, API y sincronización. |
 
 - No se deben subir contraseñas, tokens, claves API, keystores ni archivos `local.properties`.
-- Los datos de GymCore se guardan localmente; antes de producción se requieren respaldos, cifrado/gestión de claves adecuada y pruebas de recuperación.
-- Los datos que aparecen en paneles demostrativos del sitio son ficticios.
-- Los planes comerciales no incluyen precios aprobados.
+- Los datos de GymCore se guardan localmente; antes de producción se requieren respaldos, gestión segura de claves y pruebas de recuperación.
+- Los datos de demostración del sitio son ficticios.
+- El proyecto no incluye todavía una licencia formal de distribución.
 
 ## 🧭 Roadmap
 
 - [x] Construir el sitio web comercial responsive.
 - [x] Preparar documentación y recursos gráficos.
 - [x] Incorporar el prototipo Flutter GymCore en `apps/gymcore/`.
-- [x] Separar la documentación de cada proyecto.
+- [x] Documentar ejecución, pruebas y compilación Android.
 - [ ] Diseñar e implementar el backend/API compartido.
 - [ ] Conectar el formulario comercial con CRM.
 - [ ] Completar POS, inventario, caja, accesos y reportes de GymCore.
@@ -173,7 +196,7 @@ La URL estará disponible cuando Pages quede habilitado y complete el despliegue
 
 Este repositorio forma parte del proyecto integrador **TECHNOVA**, desarrollado para la asignatura *Administración de Centros de Información* de la Universidad del Sur (UNISUR).
 
-Los proyectos permanecen separados por carpeta para facilitar su mantenimiento, pruebas y evolución independiente dentro de la misma organización tecnológica.
+Los proyectos permanecen separados por carpeta para facilitar su mantenimiento, pruebas y evolución independiente dentro del mismo ecosistema.
 
 ## 📄 Licencia y uso
 
